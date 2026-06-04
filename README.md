@@ -1,3 +1,13 @@
+> ## Pro Marketing Ads - Creators Studio edition
+>
+> A fork of [AgriciDaniel/claude-ads](https://github.com/AgriciDaniel/claude-ads). Identical to upstream, with one change. All ad image generation is handed to the separate [creators-studio](https://github.com/juliandickie/creators-studio) plugin instead of banana-claude. The 250+ check audit engine and the platform skills are upstream's work, synced regularly.
+>
+> Requires the creators-studio plugin. After installing it, run `/create-image setup`.
+>
+> What changed, and how this stays in sync with upstream, is documented in [FORK.md](FORK.md). All credit for the underlying plugin goes to AgriciDaniel.
+
+---
+
 <p align="center">
   <img src="assets/banner.svg" alt="Claude Ads: Paid Advertising Audit Skill for Claude Code. Animated terminal-style banner with breathing gradient logo, scanning command palette, and pulsing status indicators" width="100%">
 </p>
