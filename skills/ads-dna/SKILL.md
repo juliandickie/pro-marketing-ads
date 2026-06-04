@@ -183,10 +183,10 @@ Brand DNA Summary:
 Run `/ads create` to generate campaign concepts from this profile.
 ```
 
-## Visual Designer Integration
+## Image Generation Integration
 
-The visual-designer agent uses the most relevant screenshot per concept as a style
-reference when generating images via banana. For example, a product-focused concept
+ads-generate uses the most relevant screenshot per concept as a style
+reference when generating images via creators-studio. For example, a product-focused concept
 references the product page screenshot, while a brand awareness concept references
 the homepage or about page screenshot.
 

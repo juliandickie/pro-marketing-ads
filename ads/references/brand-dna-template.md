@@ -122,12 +122,12 @@ Used by `copy-writer` agent for tone calibration. Not injected into image prompt
 
 ### Screenshots (optional, populated by `/ads dna`)
 
-- `homepage`: Desktop screenshot of homepage. **Primary visual style reference** for
-  `visual-designer` agent. When present, generation auto-uses `gemini-3.1-flash-image-preview`
-  (Nano Banana 2) for better brand style-transfer.
+- `homepage`: Desktop screenshot of homepage. **Primary visual style reference** for image
+  generation. When present, it is passed to creators-studio as a style reference for better
+  brand style-transfer.
 - `secondary`: Additional pages (pricing, about, product). Supplemental context.
-- **If field absent**: `visual-designer` falls back to text-only generation (`gemini-2.5-flash-image`).
-- **If field present but file missing on disk**: `visual-designer` logs a warning and falls back gracefully.
+- **If field absent**: generation proceeds from the text brief alone.
+- **If field present but file missing on disk**: the reference is skipped and generation proceeds gracefully.
 - Set by `ads-dna` Step 2b. Omitted entirely if screenshot capture failed or `--quick` was used.
 
 ---

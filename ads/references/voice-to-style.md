@@ -1,13 +1,13 @@
 # Brand Voice to Visual Style Mapping
 
 > Updated: 2026-04-01
-> Source: Used by creative-strategist and visual-designer agents
+> Source: Used by creative-strategist and ads-generate
 
 ## Purpose
 
 Brand voice scores (1 to 10 scale) from `brand-profile.json` translate directly
 into visual style descriptors for image generation prompts. Each axis maps to
-specific aesthetic attributes that become the [STYLE] component in banana prompts.
+specific aesthetic attributes that become the [STYLE] component in the image prompt.
 When multiple axes combine, their descriptors merge into a cohesive style string.
 
 ## Axis Mappings
@@ -66,7 +66,7 @@ When multiple axes combine, their descriptors merge into a cohesive style string
 2. For each axis, look up the matching range (Low, Mid, High) in the table above.
 3. Collect one or two descriptors per axis that best fit the brand context.
 4. Combine all selected descriptors into a single [STYLE] string, separated by commas.
-5. Append the [STYLE] string to the banana prompt template before generation.
+5. Append the [STYLE] string to the prompt template before generation.
 
 ## Example
 

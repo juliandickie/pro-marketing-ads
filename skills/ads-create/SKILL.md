@@ -91,7 +91,7 @@ Additional instructions for `creative-strategist`:
 - For e-commerce businesses, also read `skills/ads-plan/assets/ecommerce-creative.md`
   and select the appropriate creative playbook (Product Launch, Sale/Promotion,
   Seasonal, Retargeting, Brand Awareness)
-- Include banana domain mode recommendations in each Image Generation Brief
+- Include domain mode recommendations in each Image Generation Brief
   (Product, Editorial, Cinema, UI/Web, or Portrait)
 
 Wait for `creative-strategist` to **fully complete** before continuing.

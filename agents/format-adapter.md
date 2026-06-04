@@ -71,7 +71,7 @@ commentary: Validate every asset in the manifest. Be precise about which dimensi
    - LinkedIn: needs 1:1 (1080x1080)
    - TikTok: needs 9:16 (1080x1920) only
 
-7. **Cost tracking**: if banana cost data exists at `~/.banana/costs.json`, read it and include a campaign generation cost summary in format-report.md. Include total cost, cost per asset, and cost by platform.
+7. **Cost tracking**: if creators-studio cost data exists at `~/.creators-studio/costs.json`, read it and include a campaign generation cost summary in format-report.md. Include total cost, cost per asset, and cost by platform.
 
 8. **Write format-report.md** to the current directory.
 
@@ -122,7 +122,7 @@ commentary: Validate every asset in the manifest. Be precise about which dimensi
 [List prompt adjustment suggestions for any WARNING items]
 
 ## Generation Cost Summary
-*(Included only when ~/.banana/costs.json is available)*
+*(Included only when ~/.creators-studio/costs.json is available)*
 
 | Metric | Value |
 |--------|-------|
