@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
-DEPRECATED: Use banana-claude MCP tools instead. This script is a fallback
-for environments where banana-claude is not installed.
+DEPRECATED: Use the creators-studio plugin instead. This script is a fallback
+for environments where creators-studio is not installed.
 
-Preferred method: Install banana-claude and use `/banana generate` or
-the nanobanana-mcp tools (gemini_generate_image, set_aspect_ratio).
-See: https://github.com/AgriciDaniel/claude-banana
+Preferred method: install the creators-studio plugin and use `/create-image generate`
+or the nanobanana-mcp tools (gemini_generate_image, set_aspect_ratio).
+Run `/create-image setup` to configure the engine.
 
 Generate ad creative images using a pluggable image generation API.
 

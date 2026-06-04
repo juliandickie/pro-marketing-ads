@@ -43,9 +43,20 @@ and it is no longer needed.
 
 - `README.md` - a fork banner on top, upstream body unchanged.
 
-Everything else is byte-identical to upstream and fast-forwards cleanly. Cosmetic upstream
-comments (for example the "Used by: ads-generate, visual-designer agent" hints in the
-creative-specs files) and CHANGELOG history are left intact to keep the sync diff minimal.
+Everything else is byte-identical to upstream and fast-forwards cleanly.
+
+### Deliberately left stale, to minimise sync divergence
+
+These mention the old provider or the retired agent but are cosmetic or non-functional, so they
+are left untouched to keep the diff and future conflicts minimal:
+
+- The `<!-- Used by: ads-generate, visual-designer agent -->` comments in the `*-creative-specs.md` files.
+
+- The `CLAUDE.md` repo-structure listing of `visual-designer.md`.
+
+- `uninstall.sh` and `uninstall.ps1` still list `visual-designer` in their removal loop. Harmless, because the agent now lives in `legacy/` and is never installed, so the removal is a no-op.
+
+- `CHANGELOG.md` history and the `research/` distribution docs, which record the past banana integration accurately.
 
 ## How sync works
 
