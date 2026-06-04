@@ -1,28 +1,38 @@
 # Image Generation Providers
 
-<!-- Updated: 2026-04-01 -->
-<!-- Used by: ads-generate, ads-photoshoot, visual-designer agent -->
+<!-- Updated: 2026-06-04 (Creators Studio edition) -->
+<!-- Used by: ads-generate, ads-photoshoot -->
 
-## Default Provider: banana-claude
+## Active Provider - creators-studio plugin
 
-banana-claude (v1.4.1) is the default image generation provider. It acts as a Creative Director
-layer on top of Google Gemini, providing 5-component prompt engineering, 9 domain modes,
-brand presets, cost tracking, and post-processing.
+The creators-studio plugin is the active image generation provider. It is the Creative
+Director over Google Gemini, sharing the same nanobanana-mcp engine, the same 5-component
+prompt formula, and the same domain modes. pro-marketing-ads hands the creative prompt
+craft and generation to creators-studio, and keeps ad compliance (text suppression and
+copy-zone reservation) in its own layer.
 
 ### Prerequisites
-- banana-claude installed (`/banana setup` to verify)
-- nanobanana-mcp configured with GOOGLE_AI_API_KEY
-- No additional pip packages needed (banana uses stdlib only)
+- The creators-studio plugin installed
+- nanobanana-mcp configured (run `/create-image setup` to wire it into settings.json and set the Google AI API key)
+- No additional pip packages needed
 
-### MCP Tools (Primary Method)
+### Creative Handoff (skill level)
+
+ads-generate invokes creators-studio's `/create-image generate` for each ad plate. It passes
+the subject and visual direction, brand colors and mood, the selected domain mode, the target
+aspect ratio, and the ad-plate constraints from `ads/references/ad-plate-constraints.md`
+(suppress all text, keep the platform copy zone clear for later overlay, lead with brand
+colors, cap at 80 words). creators-studio crafts the optimized prompt in its own context and
+generates through the engine below. ad compliance is enforced by passing those constraints,
+because creators-studio renders text into finished assets by default.
+
+### Engine Tools (shared with creators-studio, via nanobanana-mcp)
 
 | Tool | Purpose | Key Parameters |
 |------|---------|----------------|
 | `set_aspect_ratio` | Configure ratio for next generation | ratio: "16:9", "1:1", "9:16", etc. |
-| `set_model` | Switch Gemini model | model: "gemini-3.1-flash-image-preview" (default) |
 | `gemini_generate_image` | Text-to-image generation | prompt: (string) |
 | `gemini_edit_image` | Modify existing image | imagePath, prompt |
-| `get_image_history` | Review session generations | (none) |
 
 ### Domain Modes for Ad Creative
 
@@ -40,16 +50,16 @@ brand presets, cost tracking, and post-processing.
 
 ### 5-Component Prompt Formula
 
-Banana constructs optimized prompts using:
+creators-studio constructs optimized prompts using:
 1. [SUBJECT]: Physical details, appearance, material
 2. [ACTION]: What it's doing, pose, state
 3. [LOCATION/CONTEXT]: Where, when, atmosphere
 4. [COMPOSITION]: Camera angle, framing, perspective
 5. [STYLE]: Camera/lens specs, lighting, brand voice mapped attributes
 
-Visual-designer agent builds these components from campaign brief + brand profile.
+ads-generate supplies the brief inputs and the ad-plate constraints; creators-studio writes the prompt.
 
-### Pricing (Gemini via banana)
+### Pricing (Gemini via the shared engine)
 
 | Resolution | Cost/Image | Use Case |
 |------------|-----------|----------|
@@ -77,8 +87,9 @@ Note: Gemini does not natively support 1.91:1. Use 16:9 and crop to 1200x628 for
 
 ### Brand Presets
 
-banana supports brand presets stored at `~/.banana/presets/NAME.json`.
-The ads-generate skill auto-creates a preset from brand-profile.json before generation.
+creators-studio stores brand presets at `~/.creators-studio/presets/NAME.json` (auto-migrated
+from `~/.banana/` on first use, so presets carry over). The ads-generate skill creates a preset
+from brand-profile.json before generation.
 
 Preset schema:
 - colors: array of hex values from brand DNA
@@ -89,14 +100,21 @@ Preset schema:
 
 ### Cost Tracking
 
-banana logs all generations to `~/.banana/costs.json`.
-ads-generate reads this after generation and includes cost summary in generation-manifest.json.
+creators-studio logs all generations to `~/.creators-studio/costs.json` (auto-migrated from
+`~/.banana/costs.json`). ads-generate reads this after generation and includes a cost summary
+in generation-manifest.json.
 
 ---
 
 ## Fallback Providers
 
-If banana is not installed, these providers can be used directly via generate_image.py (deprecated).
+If creators-studio is not installed, these providers can be used directly via generate_image.py (deprecated).
+
+### Archived - banana-claude (former upstream default)
+
+banana-claude was the upstream default before this edition. It uses the same nanobanana-mcp
+engine, with state under `~/.banana/`. Retained for reference and as a manual fallback. Not
+required by pro-marketing-ads.
 
 ### OpenAI (gpt-image-1)
 - Env: `OPENAI_API_KEY`
@@ -119,12 +137,12 @@ If banana is not installed, these providers can be used directly via generate_im
 
 | Error | Cause | Fix |
 |-------|-------|-----|
-| banana MCP not found | nanobanana-mcp not configured | Run `/banana setup` |
+| nanobanana-mcp not found | MCP not configured | Run `/create-image setup` |
 | IMAGE_SAFETY | Safety filter triggered | Rephrase; use abstraction or artistic framing |
-| 429 Too Many Requests | Rate limit | banana auto-retries with exponential backoff |
+| 429 Too Many Requests | Rate limit | The engine auto-retries with exponential backoff |
 | FAILED_PRECONDITION | Billing not enabled | Enable billing in Google AI Studio |
 
-### Rate Limits (Gemini via banana)
+### Rate Limits (Gemini via the engine)
 
 | Tier | RPM | Daily Images |
 |------|-----|-------------|
