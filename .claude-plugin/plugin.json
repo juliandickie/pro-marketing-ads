@@ -1,13 +1,13 @@
 {
-  "name": "claude-ads",
-  "version": "1.7.0",
-  "description": "Multi-host paid advertising audit & optimization skill conforming to the Agent Skills open standard. Verified on Claude Code; experimental on Codex CLI, Cursor, Windsurf, Gemini CLI, Goose. 250+ checks across Google, Meta, YouTube, LinkedIn, TikTok, Microsoft, Apple & Amazon Ads with weighted scoring, parallel agents, 12 industry templates, AI creative generation, PPC math, A/B test design, PDF reports, attribution + server-side tracking deep dives, and a 41-test pytest eval harness.",
+  "name": "pro-marketing-ads",
+  "version": "1.7.0-cs.1",
+  "description": "Paid advertising audit, optimization, and AI ad creative generation. A Creators Studio edition fork of AgriciDaniel's claude-ads. 250+ checks across Google, Meta, YouTube, LinkedIn, TikTok, Microsoft, Apple, and Amazon Ads with weighted scoring, parallel agents, 12 industry templates, PPC math, A/B test design, PDF reports, and attribution plus server-side tracking deep dives. Ad image generation is handed to the separate creators-studio plugin, which is required.",
   "author": {
-    "name": "AgriciDaniel",
-    "url": "https://github.com/AgriciDaniel"
+    "name": "Julian Dickie",
+    "url": "https://github.com/juliandickie"
   },
-  "homepage": "https://agricidaniel.com/blog/claude-code-ad-agency",
-  "repository": "https://github.com/AI-Marketing-Hub/claude-ads",
+  "homepage": "https://github.com/juliandickie/pro-marketing-ads",
+  "repository": "https://github.com/juliandickie/pro-marketing-ads",
   "license": "MIT",
   "keywords": [
     "agent-skills",
@@ -27,10 +27,8 @@
     "ppc",
     "ad-optimization",
     "creative-generation",
-    "claude-code-skill",
-    "codex-cli",
-    "cursor",
-    "multi-host"
+    "creators-studio",
+    "claude-code-skill"
   ],
   "skills": ["./ads/", "./skills/"]
 }
