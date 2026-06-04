@@ -208,15 +208,14 @@ function Main {
             Write-Host "     pip install -r $SkillDirResolved\requirements.txt"
         }
 
-        # Check for banana-claude (image generation provider)
+        # Check for creators-studio (image generation provider)
         Write-Host ""
-        $BananaPath = Join-Path $SkillBase "banana\SKILL.md"
-        if (Test-Path $BananaPath) {
-            Write-Host "  OK banana-claude detected (image generation ready)" -ForegroundColor Green
+        $CreatorsStudioPath = Join-Path $SkillBase "create-image\SKILL.md"
+        if (Test-Path $CreatorsStudioPath) {
+            Write-Host "  OK creators-studio detected (image generation ready)" -ForegroundColor Green
         } else {
-            Write-Host "  Warning: banana-claude not installed. Image generation requires it." -ForegroundColor Yellow
-            Write-Host "    Install: https://github.com/AgriciDaniel/banana-claude"
-            Write-Host "    Then run: /banana setup (to configure API key)"
+            Write-Host "  Warning: creators-studio not installed. Image generation requires it." -ForegroundColor Yellow
+            Write-Host "    Install the creators-studio plugin, then run: /create-image setup"
         }
 
         Write-Host ""

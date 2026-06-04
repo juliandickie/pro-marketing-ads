@@ -14,8 +14,8 @@ Pillow>=11.0.0,<13.0.0            # Image dimension validation
 reportlab>=4.0,<5.0.0             # PDF layout and rendering
 matplotlib>=3.8.0,<4.0.0          # Health score gauge and platform bar charts
 
-# Image generation: banana-claude is the default provider (no pip packages needed).
-# Install banana-claude separately: https://github.com/AgriciDaniel/claude-banana
+# Image generation: the creators-studio plugin is the provider (no pip packages needed).
+# Install the creators-studio plugin separately, then run /create-image setup.
 # The packages below are only needed if using generate_image.py fallback directly.
 
 # google-genai>=1.16.0,<2.0.0     # Gemini (only for generate_image.py fallback)

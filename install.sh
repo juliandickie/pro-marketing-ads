@@ -278,14 +278,13 @@ main() {
         echo "    pip3 install -r ${SKILL_DIR}/requirements.txt"
     fi
 
-    # Check for banana-claude (image generation provider)
+    # Check for creators-studio (image generation provider)
     echo ""
-    if [ -d "${SKILL_BASE}/banana" ] || [ -f "${SKILL_BASE}/banana/SKILL.md" ]; then
-        echo "  ✓ banana-claude detected (image generation ready)"
+    if [ -d "${SKILL_BASE}/create-image" ] || [ -f "${SKILL_BASE}/create-image/SKILL.md" ]; then
+        echo "  ✓ creators-studio detected (image generation ready)"
     else
-        echo "  ⚠ banana-claude not installed. Image generation (/ads generate, /ads photoshoot) requires it."
-        echo "    Install: curl -fsSL https://raw.githubusercontent.com/AgriciDaniel/banana-claude/main/install.sh | bash"
-        echo "    Then run: /banana setup (to configure API key)"
+        echo "  ⚠ creators-studio not installed. Image generation (/ads generate, /ads photoshoot) requires it."
+        echo "    Install the creators-studio plugin, then run: /create-image setup (to configure the API key and MCP)"
     fi
 
     echo ""
